@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
     await dbConnect()
 
     const body = await request.json()
-    const { name, price, image, category, description, status, priority, link,slug } = body
+    const { name, price, image, category, description, status, priority, link, slug, isDigital } = body
 
     const product = await Product.create({
       name,
@@ -73,6 +73,7 @@ export async function POST(request: NextRequest) {
       status: status || "active",
       priority: Number.parseInt(priority) || 0,
       link: link || "",
+      isDigital: isDigital || false,
     })
 
     return NextResponse.json({ success: true, data: product }, { status: 201 })

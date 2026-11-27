@@ -24,7 +24,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     await dbConnect()
 
     const body = await request.json()
-    const { name, price, image, category, description, status, priority, link } = body
+    const { name, price, image, category, description, status, priority, link, isDigital } = body
 
     const product = await Product.findByIdAndUpdate(
       params.id,
@@ -37,6 +37,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
         status,
         priority: Number.parseInt(priority),
         link: link || "",
+        isDigital: isDigital || false,
       },
       { new: true, runValidators: true },
     )
