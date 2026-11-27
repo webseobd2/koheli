@@ -57,6 +57,7 @@ const categorySchema = z.object({
   image: z.string().optional(),
   status: z.enum(["active", "inactive"]),
   hideFromHome: z.boolean().optional(),
+  showInHome: z.boolean().optional(),
 });
 
 type CategoryFormValues = z.infer<typeof categorySchema>;
@@ -84,6 +85,7 @@ export default function CategoriesPage() {
       image: "",
       status: "active",
       hideFromHome: false,
+      showInHome: true,
     },
   });
 
@@ -201,6 +203,7 @@ export default function CategoriesPage() {
       image: category.image,
       status: category.status,
       hideFromHome: category.hideFromHome || false,
+      showInHome: category.showInHome !== false,
     });
     setIsDialogOpen(true);
     if (category.image) {
@@ -288,6 +291,7 @@ export default function CategoriesPage() {
       image: "",
       status: "active",
       hideFromHome: false,
+      showInHome: true,
     });
     setError("");
     setImagePreview("");
@@ -480,6 +484,29 @@ export default function CategoriesPage() {
 
                 <FormField
                   control={form.control}
+                  name="showInHome"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center gap-3 border rounded-lg p-3">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div>
+                        <FormLabel className="text-base font-semibold cursor-pointer">
+                          Shop by Category তে দেখাও
+                        </FormLabel>
+                        <p className="text-xs text-gray-500">
+                          Homepage এর category slider এ এই category দেখাবে
+                        </p>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
                   name="hideFromHome"
                   render={({ field }) => (
                     <FormItem className="flex items-center gap-3 border rounded-lg p-3">
@@ -491,7 +518,7 @@ export default function CategoriesPage() {
                       </FormControl>
                       <div>
                         <FormLabel className="text-base font-semibold cursor-pointer">
-                          Homepage থেকে লুকাও
+                          Homepage থেকে Products লুকাও
                         </FormLabel>
                         <p className="text-xs text-gray-500">
                           এই category র প্রোডাক্ট homepage এ দেখাবে না

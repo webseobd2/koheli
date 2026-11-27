@@ -43,6 +43,7 @@ export interface ICategory {
   image: string
   status:  "active" | "inactive"
   hideFromHome?: boolean
+  showInHome?: boolean
   createdAt: string
 }
 
