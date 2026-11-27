@@ -25,6 +25,7 @@ const orderSchema = z.object({
       "Please enter a valid Bangladeshi phone number (e.g., 01712345678)"
     ),
   address: z.string().optional(),
+  email: z.string().email("Valid email required").optional().or(z.literal("")),
 });
 
 type OrderFormData = z.infer<typeof orderSchema>;
@@ -47,6 +48,7 @@ const OrderForm = ({ product }: Props) => {
       customerName: "",
       phone: "",
       address: "",
+      email: "",
     },
   });
 
@@ -115,18 +117,36 @@ const OrderForm = ({ product }: Props) => {
         )}
       </div>
 
-      <div>
-        <Label htmlFor="address">Delivery Address</Label>
-        <Textarea
-          id="address"
-          {...register("address")}
-          rows={3}
-          className={errors.address ? "border-red-500" : ""}
-        />
-        {errors.address && (
-          <p className="text-red-500 text-sm mt-1">{errors.address.message}</p>
-        )}
-      </div>
+      {!product.isDigital && (
+        <div>
+          <Label htmlFor="address">Delivery Address</Label>
+          <Textarea
+            id="address"
+            {...register("address")}
+            rows={3}
+            className={errors.address ? "border-red-500" : ""}
+          />
+          {errors.address && (
+            <p className="text-red-500 text-sm mt-1">{errors.address.message}</p>
+          )}
+        </div>
+      )}
+
+      {product.isDigital && (
+        <div>
+          <Label htmlFor="email">Email Address</Label>
+          <Input
+            id="email"
+            type="email"
+            {...register("email")}
+            placeholder="optional"
+            className={errors.email ? "border-red-500" : ""}
+          />
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          )}
+        </div>
+      )}
 
       <div className="border-t pt-4">
         <div className="flex justify-between items-center mb-1">

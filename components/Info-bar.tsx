@@ -8,11 +8,11 @@ const InfoBar = () => {
       <CardContent className="p-0">
         <ul className="space-y-2 ">
           <li className="bg-gray-100 p-2 rounded">
-            Helpline: <Link href="tel:01739825295">01739825295</Link>
+            Helpline: <Link href="tel:01303418652">01303418652</Link>
           </li>
           <li className="bg-gray-100 p-2 rounded">
             Whatsapp:{" "}
-            <Link href={"https://wa.me/+8801739825295"}>01739825295</Link>
+            <Link href={"https://wa.me/+8801303418652"}>01303418652</Link>
           </li>
           <li className="bg-gray-100 p-2 rounded">
             Messanger:{" "}

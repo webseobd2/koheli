@@ -32,6 +32,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "../ui/input";
 import { useAppSelector } from "@/hooks/useRedux";
 import { Loader2, Plus, Upload, X, ImageIcon } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import type { IProduct } from "@/types";
 import z from "zod";
 import Image from "next/image";
@@ -51,6 +52,7 @@ const productSchema = z.object({
   status: z.enum(["active", "inactive"]),
   priority: z.number().min(0, "Priority must be a positive number"),
   link: z.string().url("Please enter a valid URL").optional().or(z.literal("")),
+  isDigital: z.boolean().optional(),
 });
 
 type ProductFormData = z.infer<typeof productSchema>;
@@ -89,6 +91,7 @@ const CreateProductForm = ({
       status: "active",
       priority: 0,
       link: "",
+      isDigital: false,
     },
   });
 
@@ -238,6 +241,7 @@ const CreateProductForm = ({
       status: "active",
       priority: 0,
       link: "",
+      isDigital: false,
     });
   };
 
@@ -257,6 +261,7 @@ const CreateProductForm = ({
       status: product.status,
       priority: product.priority,
       link: product.link || "",
+      isDigital: product.isDigital || false,
     });
 
     // Set image preview for editing
@@ -523,6 +528,29 @@ const CreateProductForm = ({
                     />
                   </FormControl>
                   <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="isDigital"
+              render={({ field }) => (
+                <FormItem className="flex items-center gap-3 border rounded-lg p-3">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <div>
+                    <FormLabel className="text-base font-semibold cursor-pointer">
+                      Digital Goods
+                    </FormLabel>
+                    <p className="text-xs text-gray-500">
+                      ডেলিভারি চার্জ দেখাবে না, ইমেইল ফিল্ড যোগ হবে
+                    </p>
+                  </div>
                 </FormItem>
               )}
             />

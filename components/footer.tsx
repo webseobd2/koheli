@@ -97,7 +97,7 @@ export function Footer() {
               )}
               <li>
                 WhatsApp:{" "}
-                <Link href={"https://wa.me/+8801739825295"}>01739825295</Link>
+                <Link href={"https://wa.me/+8801303418652"}>01303418652</Link>
               </li>
               {site?.email && (
                 <li>

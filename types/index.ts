@@ -10,6 +10,7 @@ export interface IProduct {
   status: "active" | "inactive";
   priority: number;
   link?: string;
+  isDigital?: boolean;
   createdAt: string;
 }
 
@@ -23,6 +24,7 @@ export interface Product {
   status: "active" | "inactive"
   priority: number
   link?: string
+  isDigital?: boolean
 }
 
 export interface Category {

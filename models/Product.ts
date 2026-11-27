@@ -44,6 +44,10 @@ const ProductSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    isDigital: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

@@ -73,25 +73,27 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="">
           <Card className="shadow-lg gap-0 mb-4 !p-0">
             <CardHeader className="p-2 md:p-4 gap-0">
-              {/* Delivery Notice */}
-              <div className="bg-gradient-to-r from-green-700 to-green-800 text-white p-2 md:p-6 rounded-lg mb-4 shadow-md">
-                <div className="md:flex hidden items-center gap-3 mb-3">
-                  <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                    <svg
-                      className="w-5 h-5"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
-                    </svg>
+              {/* Delivery Notice — only for physical products */}
+              {!product.isDigital && (
+                <div className="bg-gradient-to-r from-green-700 to-green-800 text-white p-2 md:p-6 rounded-lg mb-4 shadow-md">
+                  <div className="md:flex hidden items-center gap-3 mb-3">
+                    <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-5 h-5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                      </svg>
+                    </div>
+                    <h3 className="text-lg font-semibold">ডেলিভারি তথ্য</h3>
                   </div>
-                  <h3 className="text-lg font-semibold">ডেলিভারি তথ্য</h3>
+                  <p className="text-green-50 leading-relaxed">
+                    ডেলিভারি চার্জ ৫০ টাকা তবে অবস্থান ও প্রোডাক্ট এর ওজন অনুযায়ী
+                    ডেলিভারি চার্জ পরিবর্তিত হতে পারে
+                  </p>
                 </div>
-                <p className="text-green-50 leading-relaxed">
-                  ডেলিভারি চার্জ ৫০ টাকা তবে অবস্থান ও প্রোডাক্ট এর ওজন অনুযায়ী
-                  ডেলিভারি চার্জ পরিবর্তিত হতে পারে
-                </p>
-              </div>
+              )}
 
               {/* Order Instructions */}
               <div className="bg-gradient-to-r from-emerald-600 to-green-700 text-white p-2 md:p-6 rounded-lg shadow-md">
