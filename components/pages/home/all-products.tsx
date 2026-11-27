@@ -6,14 +6,20 @@ import React, { useState } from "react";
 
 const AllProducts = () => {
   const { products } = useAppSelector((state) => state.product);
+  const { categories } = useAppSelector((state) => state.category);
   const [visibleCount, setVisibleCount] = useState(8);
 
   const handleSeeMore = () => {
     setVisibleCount((prev) => prev + 8);
   };
 
+  const hiddenCategoryIds = new Set(
+    categories.filter((c) => c.hideFromHome).map((c) => c._id)
+  );
+
   const activeProducts = products?.filter(
-    (product) => product.status === "active"
+    (product) =>
+      product.status === "active" && !hiddenCategoryIds.has(product.category)
   );
 
   const displayedProducts = activeProducts?.slice(0, visibleCount);

@@ -23,6 +23,10 @@ const CategorySchema = new mongoose.Schema(
       enum: ["active", "inactive"],
       default: "active",
     },
+    hideFromHome: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     await dbConnect()
 
     const body = await request.json()
-    const { name, slug, image,status } = body
+    const { name, slug, image, status, hideFromHome } = body
 
     // Check if slug already exists
     const existingCategory = await Category.findOne({ slug })
@@ -46,7 +46,8 @@ export async function POST(request: NextRequest) {
       name,
       slug: slug.toLowerCase(),
       image,
-      status
+      status,
+      hideFromHome: hideFromHome || false,
     })
 
     return NextResponse.json({ success: true, data: category }, { status: 201 })

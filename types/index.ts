@@ -32,6 +32,7 @@ export interface Category {
   name: string
   slug: string
   image: string
+  hideFromHome?: boolean
 }
 
 // DB TYPE
@@ -41,6 +42,7 @@ export interface ICategory {
   slug: string
   image: string
   status:  "active" | "inactive"
+  hideFromHome?: boolean
   createdAt: string
 }
 

@@ -42,6 +42,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ICategory } from "@/types";
 import { toast } from "sonner";
 import Image from "next/image";
@@ -55,6 +56,7 @@ const categorySchema = z.object({
   slug: z.string().optional(),
   image: z.string().optional(),
   status: z.enum(["active", "inactive"]),
+  hideFromHome: z.boolean().optional(),
 });
 
 type CategoryFormValues = z.infer<typeof categorySchema>;
@@ -81,6 +83,7 @@ export default function CategoriesPage() {
       slug: "",
       image: "",
       status: "active",
+      hideFromHome: false,
     },
   });
 
@@ -197,6 +200,7 @@ export default function CategoriesPage() {
       slug: category.slug,
       image: category.image,
       status: category.status,
+      hideFromHome: category.hideFromHome || false,
     });
     setIsDialogOpen(true);
     if (category.image) {
@@ -283,6 +287,7 @@ export default function CategoriesPage() {
       slug: "",
       image: "",
       status: "active",
+      hideFromHome: false,
     });
     setError("");
     setImagePreview("");
@@ -469,6 +474,29 @@ export default function CategoriesPage() {
                         </SelectContent>
                       </Select>
                       <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="hideFromHome"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center gap-3 border rounded-lg p-3">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div>
+                        <FormLabel className="text-base font-semibold cursor-pointer">
+                          Homepage থেকে লুকাও
+                        </FormLabel>
+                        <p className="text-xs text-gray-500">
+                          এই category র প্রোডাক্ট homepage এ দেখাবে না
+                        </p>
+                      </div>
                     </FormItem>
                   )}
                 />
