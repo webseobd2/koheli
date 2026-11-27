@@ -41,7 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <CardFooter className="p-4 pt-0 mt-auto">
         <Link href={`/product/${product.slug}`} className="w-full">
           <Button className="w-full">
-            {product.isDigital ? "অর্ডার নাও" : "Buy Now"}
+            {product.isDigital ? "Order Now" : "Buy Now"}
           </Button>
         </Link>
       </CardFooter>
