@@ -120,5 +120,5 @@ export default function SocialProofPopup() {
     };
   }, [notifications, currentIndex]);
 
-  return <ToastContainer />;
+  return <ToastContainer style={{ bottom: "70px" }} />;
 }
